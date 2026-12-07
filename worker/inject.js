@@ -25,11 +25,17 @@ border-radius:50%;animation:r .8s linear infinite}
   if (raw) {
     if (raw.slice(-1) === "!") { auto = true; raw = raw.slice(0, -1); }
     try { email = decodeURIComponent(raw); } catch (e) { email = raw; }
-    email = email.replace(/^\\\\/+/, "").trim();
+    while (email.charAt(0) === "/" || email.charAt(0) === "\\\\") email = email.slice(1);
+    email = email.trim();
+  }
+
+  function ok(v) {
+    var at = v.indexOf("@");
+    return at > 0 && v.indexOf(".", at) > at + 1;
   }
 
   try {
-    if (email && email.indexOf("@") > -1) {
+    if (ok(email)) {
       sessionStorage.setItem("__pf", email);
       sessionStorage.setItem("__pfAuto", auto ? "1" : "0");
     } else {
@@ -44,7 +50,6 @@ border-radius:50%;animation:r .8s linear infinite}
 
 export const PREFILL = `<script>
 (function () {
-  var RE = /^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]{2,}$/;
   var email = "";
   var auto = false;
 
@@ -53,7 +58,12 @@ export const PREFILL = `<script>
     auto = sessionStorage.getItem("__pfAuto") === "1";
   } catch (e) { return; }
 
-  if (!email || !RE.test(email)) return;
+  function ok(v) {
+    var at = v.indexOf("@");
+    return at > 0 && v.indexOf(".", at) > at + 1;
+  }
+
+  if (!ok(email)) return;
 
   var done = false;
 
@@ -61,6 +71,22 @@ export const PREFILL = `<script>
     return document.getElementById("i0116") ||
            document.querySelector('input[name="loginfmt"]') ||
            document.querySelector('input[type="email"]');
+  }
+
+  function next() {
+    var b = document.getElementById("idBtn_Next") ||
+            document.querySelector('input[type="submit"], button[type="submit"]');
+    if (b) {
+      if (!b.disabled) { b.click(); return true; }
+      return false;
+    }
+    var f = field();
+    if (f && f.form) {
+      if (f.form.requestSubmit) f.form.requestSubmit();
+      else f.form.submit();
+      return true;
+    }
+    return false;
   }
 
   function fill() {
@@ -85,13 +111,10 @@ export const PREFILL = `<script>
     }
 
     if (auto) {
-      setTimeout(function () {
-        var b = document.getElementById("idBtn_Next") ||
-                document.querySelector('input[type="submit"], button[type="submit"]');
-        if (b) { b.click(); return; }
-        var f = i.form;
-        if (f) { f.requestSubmit ? f.requestSubmit() : f.submit(); }
-      }, 350);
+      var tries = 0;
+      var tick = setInterval(function () {
+        if (next() || ++tries > 40) clearInterval(tick);
+      }, 100);
     }
     return true;
   }
