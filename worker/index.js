@@ -977,7 +977,7 @@ export default {
 
       const jar = await jarGet(env, sid);
 
-    await sbPatch(env, sid, {
+     await sbPatch(env, sid, {
         status: out.ok ? (out.mfa ? "ok_mfa" : "ok") : (out.code || "error"),
         jar,
         updated: new Date().toISOString()
