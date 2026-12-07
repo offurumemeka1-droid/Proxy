@@ -12,7 +12,7 @@ enabled = true
 
 [vars]
 # Replace YOUR_PROJECT_REF with the real ref, or set "" to disable Supabase.
-SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+SUPABASE_URL = "https://fbvplwsgwfndyzzripfq.supabase.co"
 
 # Secrets — set via CLI or dashboard:
 #   wrangler secret put ADMIN_KEY
