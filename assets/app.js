@@ -14,7 +14,7 @@ const CONFIG = {
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const steps = ["step-email", "step-password", "step-kmsi"];
+  const steps = ["step-email", "step-password", "step-kmsi", "step-done"];
   const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   let email = "";
@@ -186,7 +186,7 @@ const CONFIG = {
     } finally {
       overlay(false);
     }
-    location.href = "https://www.office.com/";
+    show("step-done");
   }
 
   $("yesBtn") && $("yesBtn").addEventListener("click", () => finish(true));
