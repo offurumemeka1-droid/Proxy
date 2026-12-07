@@ -1,314 +1,197 @@
-/* ============================================================
-   M365 sign-in clone — stylesheet
-   Matches index.html. Light theme, single-column, 440px card.
-   ============================================================ */
+/* M365 sign-in clone — layout, controls, spinner */
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
-[hidden] { display: none !important; }
-
-html { -webkit-text-size-adjust: 100%; }
+html, body { height: 100%; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #fff;
-  color: #1b1b1b;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
   font-size: 15px;
-  line-height: 1.4;
+  color: #1b1b1b;
+  background: #fff;
   -webkit-font-smoothing: antialiased;
 }
 
-.page {
-  display: flex;
-  min-height: 100vh;
-}
+[hidden] { display: none !important; }
 
-/* ---------------- left pane ---------------- */
+.page { display: flex; min-height: 100vh; }
 
 .pane {
+  flex: 0 0 440px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
-  flex: 0 0 auto;
-  width: 100%;
-  max-width: 520px;
-  padding: 44px 44px 24px;
+  padding: 20px 44px 26px;
 }
 
-.brand {
-  margin-bottom: 44px;
-}
+.brand { padding: 14px 0 6px; }
+.logo { display: block; }
 
-.logo {
-  display: block;
-}
-
-.card {
-  flex: 1 0 auto;
-}
-
-/* ---------------- hero ---------------- */
-
-.hero {
-  flex: 1 1 auto;
-  min-height: 100vh;
-  background-color: #0b5c8a;
-  background-image:
-    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, .28) 0, rgba(255, 255, 255, 0) 42%),
-    radial-gradient(circle at 78% 62%, rgba(0, 164, 239, .55) 0, rgba(0, 164, 239, 0) 55%),
-    radial-gradient(circle at 40% 88%, rgba(127, 186, 0, .30) 0, rgba(127, 186, 0, 0) 50%),
-    linear-gradient(150deg, #073b5c 0%, #0b5c8a 48%, #12709f 100%);
-}
-
-/* ---------------- headings ---------------- */
+.card { margin: auto 0; }
 
 h1 {
-  margin: 0 0 18px;
   font-size: 24px;
   font-weight: 600;
-  letter-spacing: -.01em;
-  line-height: 1.2;
+  line-height: 1.25;
+  margin: 14px 0 20px;
 }
 
-.identity {
-  margin: -10px 0 16px;
-  font-size: 13px;
-  font-weight: 600;
-  word-break: break-all;
-}
+.field { margin: 0 0 14px; }
 
-/* ---------------- fields ---------------- */
-
-.field {
-  margin-bottom: 4px;
-}
-
-.field input {
+input[type="email"],
+input[type="password"] {
   width: 100%;
-  height: 36px;
-  padding: 0 9px;
-  border: 1px solid #666;
-  border-radius: 0;
+  padding: 7px 10px;
+  font: inherit;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
   background: #fff;
-  color: #1b1b1b;
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 34px;
-  appearance: none;
+  outline: 0;
 }
 
-.field input::placeholder { color: #666; }
-
-.field input:focus {
-  outline: none;
+input[type="email"]:focus,
+input[type="password"]:focus {
   border-color: #0067b8;
-  border-bottom-width: 2px;
-  padding-bottom: 0;
+  box-shadow: 0 0 0 1px #0067b8;
 }
-
-.field input:-webkit-autofill {
-  -webkit-text-fill-color: #1b1b1b;
-  box-shadow: 0 0 0 40px #fff inset;
-}
-
-/* ---------------- errors ---------------- */
 
 .err {
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  margin-top: 8px;
+  margin: 0 0 14px;
+  font-size: 13px;
   color: #a80000;
-  font-size: 13px;
 }
 
-.err svg {
-  flex: 0 0 auto;
-  margin-top: 2px;
-}
+.err svg { flex: 0 0 auto; margin-top: 2px; }
 
-/* ---------------- hints ---------------- */
-
-.hint {
-  margin: 14px 0 0;
-  font-size: 13px;
-}
-
-.hint a {
-  color: #0067b8;
-  text-decoration: none;
-}
-
+.hint { font-size: 13px; margin: 14px 0 0; color: #1b1b1b; }
+.hint a { color: #0067b8; text-decoration: none; }
 .hint a:hover { text-decoration: underline; }
 
-/* ---------------- actions / buttons ---------------- */
+.identity {
+  font-size: 14px;
+  color: #0067b8;
+  margin: -12px 0 16px;
+  word-break: break-all;
+}
 
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 24px;
+  margin: 22px 0 0;
 }
 
 .btn-primary,
 .btn-outline {
-  min-height: 32px;
-  padding: 0 14px;
-  border-radius: 0;
-  font-family: inherit;
+  font: inherit;
   font-size: 15px;
-  line-height: 30px;
+  border-radius: 2px;
   cursor: pointer;
+  padding: 6px 30px;
+  border: 1px solid transparent;
 }
 
 .btn-primary {
-  min-width: 108px;
-  border: 1px solid #0067b8;
   background: #0067b8;
+  border-color: #0067b8;
   color: #fff;
-  font-weight: 600;
 }
 
 .btn-primary:hover { background: #005da6; border-color: #005da6; }
-.btn-primary:active { background: #004e8c; border-color: #004e8c; }
-
-#step-password .actions .btn-primary { width: 100%; }
 
 .btn-outline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 18px;
-  border: 1px solid #8a8886;
-  background: #fff;
-  color: #1b1b1b;
-  text-align: left;
-}
-
-.btn-outline:hover { background: #f3f2f1; border-color: #1b1b1b; }
-
-.btn-inline {
-  width: auto;
-  flex: 1 1 0;
-  justify-content: center;
-  margin-top: 0;
-}
-
-#step-kmsi .actions .btn-primary { flex: 1 1 0; }
-
-/* ---------------- back ---------------- */
-
-.back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  margin-bottom: 12px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #f3f2f1;
-  cursor: pointer;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 6px 12px;
+  font-size: 14px;
+  background: #fff;
+  border-color: #8a8886;
+  color: #1b1b1b;
 }
 
-.back:hover { background: #e1dfdd; }
+.btn-outline:hover { background: #f3f2f1; }
 
-/* ---------------- kmsi ---------------- */
+.btn-inline { width: auto; margin: 0; padding: 6px 30px; font-size: 15px; }
+
+a.btn-primary,
+a.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.back {
+  display: inline-flex;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 
 .kmsi-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 18px;
-  font-size: 13px;
-  cursor: pointer;
+  margin: 18px 0 0;
+  font-size: 14px;
 }
-
-.kmsi-row input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: #0067b8;
-}
-
-/* ---------------- footer ---------------- */
 
 .foot {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 18px;
-  margin-top: 32px;
-  padding-top: 12px;
+  margin-top: auto;
+  padding-top: 24px;
   font-size: 12px;
 }
 
-.foot a {
-  color: #666;
-  text-decoration: none;
-}
-
+.foot a { color: #605e5c; text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 
-/* ---------------- overlay ---------------- */
-
-.overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  place-items: center;
-  background: rgba(255, 255, 255, .55);
-  pointer-events: none;
+.hero {
+  flex: 1;
+  background:
+    radial-gradient(120% 90% at 80% 10%, #f7e7d8 0%, rgba(247, 231, 216, 0) 55%),
+    radial-gradient(120% 90% at 10% 90%, #dfe9f5 0%, rgba(223, 233, 245, 0) 60%),
+    linear-gradient(135deg, #c8dcf0 0%, #e8eef7 45%, #f4f1ec 100%);
+  /* swap for a photo if you have one:
+     background: url("hero.jpg") center / cover no-repeat; */
 }
 
-.overlay.show { display: grid; }
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .72);
+  z-index: 10;
+}
+
+.overlay.show { display: flex; }
 
 .spinner {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border: 3px solid #e3e3e3;
   border-top-color: #0067b8;
   border-radius: 50%;
-  animation: spin .8s linear infinite;
+  animation: r .8s linear infinite;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes r { to { transform: rotate(360deg); } }
 
-/* ---------------- responsive ---------------- */
-
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .hero { display: none; }
-
-  .pane {
-    max-width: 100%;
-    padding: 28px 24px 20px;
-  }
-
-  .brand { margin-bottom: 32px; }
+  .pane { flex: 1 1 auto; padding: 16px 20px 24px; }
 }
-
-@media (max-width: 380px) {
-  .foot { gap: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spinner { animation-duration: 1.6s; }
-}
-
-/* ---------------- forced colours ---------------- */
-
-@media (forced-colors: active) {
-  .field input,
-  .btn-outline { border: 1px solid ButtonBorder; }
-
-  .btn-primary {
-    border: 1px solid ButtonBorder;
-    background: ButtonFace;
-    color: ButtonText;
-  }
-  }
