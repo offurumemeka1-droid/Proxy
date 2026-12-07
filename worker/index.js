@@ -90,7 +90,8 @@ function sidOf(req) {
 /* ---------------- supabase ---------------- */
 
 function sbReady(env) {
-  return !!(env.SUPABASE_URL && env.SUPABASE_KEY);
+  const u = env.SUPABASE_URL || "";
+  return !!(u && env.SUPABASE_KEY && !/YOUR_PROJECT_REF/i.test(u));
 }
 
 async function sb(env, path, init = {}) {
