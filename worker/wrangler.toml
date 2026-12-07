@@ -1,11 +1,3 @@
-name = "m365-proxy"
-main = "proxy.js"
-compatibility_date = "2026-01-01"
-
-[vars]
-SUPABASE_URL = "https://fbvplwsgwfndyzzripfq.supabase.co"
-SUPABASE_KEY = "sb_publishable_neFU2qDplfbc8fy2pcQQDQ_JbuT1U5n"
-
-[[kv_namespaces]]
-binding = "KV"
-id = "REPLACE_WITH_NAMESPACE_ID"
+name = "proxy"
+main = "index.js"
+compatibility_date = "2026-11-01"
