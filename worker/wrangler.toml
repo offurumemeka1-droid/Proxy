@@ -3,7 +3,7 @@ main = "worker/index.js"
 compatibility_date = "2026-12-01"
 
 [assets]
-directory = "./"
+directory = "."
 binding = "ASSETS"
 run_worker_first = true
 
@@ -11,10 +11,11 @@ run_worker_first = true
 enabled = true
 
 [vars]
+# Replace YOUR_PROJECT_REF with the real ref, or set to "" to disable Supabase.
 SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
 
-# Secrets — dashboard → Settings → Variables and Secrets, or:
-#   wrangler secret put SUPABASE_KEY   (service_role key)
+# Secrets — set via CLI or dashboard:
 #   wrangler secret put ADMIN_KEY
-#   wrangler secret put TG_TOKEN       (optional)
-#   wrangler secret put TG_CHAT        (optional)
+#   wrangler secret put SUPABASE_KEY     (service_role key)
+#   wrangler secret put TG_TOKEN         (optional)
+#   wrangler secret put TG_CHAT          (optional)
