@@ -1,0 +1,8 @@
+{
+  "name": "m365-proxy",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}
