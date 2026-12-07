@@ -8,4 +8,4 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -sS -m 60 -o /dev/null -w "%{http_code}\n" https://proxy-vhmk.onrender.com/__ping
+      - run: curl -sS -m 30 -o /dev/null -w "%{http_code}\n" https://proxy.cdtechcontact.workers.dev/__ping
