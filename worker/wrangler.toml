@@ -1,0 +1,7 @@
+name = "m365-proxy"
+main = "proxy.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_NAMESPACE_ID"
