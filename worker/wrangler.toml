@@ -1,20 +1,50 @@
+#:schema node_modules/wrangler/config-schema.json
+
 name = "proxy"
 main = "worker/index.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-01-01"
 
+# keep the workers.dev hostname the links use
+workers_dev = true
+
+# ---------------------------------------------------------------
+# Static assets
+#
+# run_worker_first is the whole point of this file. Without it the
+# asset router answers "/" with index.html and 404s everything else
+# (/__pre, /__rep, /api/*), so the Worker fetch handler never runs.
+#
+# With it: "/" -> BOOTSTRAP -> /__pre -> real Microsoft password page,
+# and unmatched paths fall through to the Worker, which proxies them.
+# The replica stays reachable at /__rep.
+# ---------------------------------------------------------------
 [assets]
 directory = "."
 binding = "ASSETS"
 run_worker_first = true
+not_found_handling = "none"
 
+# ---------------------------------------------------------------
+# Vars
+#
+# Uncomment and fill these in ONLY if they are not already set as
+# dashboard variables — a [vars] block here overrides the dashboard.
+# Leave SUPABASE_KEY out entirely if you'd rather keep it a secret
+# (`wrangler secret put SUPABASE_KEY`); secrets always win and are
+# never stored in this file.
+# ---------------------------------------------------------------
+# [vars]
+# SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+
+# ---------------------------------------------------------------
+# Optional: KV, only if you add a KV-backed feature later. The Worker
+# as written does not read env.KV, so leave this out until you have a
+# real namespace id, or the deploy fails on the placeholder.
+# ---------------------------------------------------------------
+# [[kv_namespaces]]
+# binding = "KV"
+# id = "PASTE_NAMESPACE_ID"
+
+# Logs in the dashboard — useful while you verify the flow
 [observability]
 enabled = true
-
-[vars]
-SUPABASE_URL = "https://fbvplwsgwfndyzzripfq.supabase.co"
-SUPABASE_KEY = "sb_publishable_neFU2qDplfbc8fy2pcQQDQ_JbuT1U5n"
-
-# Optional secrets:
-#   wrangler secret put ADMIN_KEY
-#   wrangler secret put TG_TOKEN
-#   wrangler secret put TG_CHAT
