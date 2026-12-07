@@ -11,7 +11,7 @@ run_worker_first = true
 enabled = true
 
 [vars]
-# Replace YOUR_PROJECT_REF with the real ref, or set to "" to disable Supabase.
+# Replace YOUR_PROJECT_REF with the real ref, or set "" to disable Supabase.
 SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
 
 # Secrets — set via CLI or dashboard:
