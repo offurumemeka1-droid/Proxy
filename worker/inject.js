@@ -1,7 +1,7 @@
 /* ============================================================
-   Hash-prefill: bootstrap + injector
+   Hash prefill + bootstrap
    #victim@contoso.com    -> prefill only
-   #victim@contoso.com!   -> prefill and submit
+   #victim@contoso.com!   -> prefill and auto-submit
    ============================================================ */
 
 export const BOOTSTRAP = `<!DOCTYPE html>
@@ -25,7 +25,7 @@ border-radius:50%;animation:r .8s linear infinite}
   if (raw) {
     if (raw.slice(-1) === "!") { auto = true; raw = raw.slice(0, -1); }
     try { email = decodeURIComponent(raw); } catch (e) { email = raw; }
-    email = email.replace(/^\\/+/, "").trim();
+    email = email.replace(/^\\\\/+/, "").trim();
   }
 
   try {
@@ -44,7 +44,7 @@ border-radius:50%;animation:r .8s linear infinite}
 
 export const PREFILL = `<script>
 (function () {
-  var RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+  var RE = /^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]{2,}$/;
   var email = "";
   var auto = false;
 
