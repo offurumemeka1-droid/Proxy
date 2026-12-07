@@ -11,11 +11,10 @@ run_worker_first = true
 enabled = true
 
 [vars]
-# Replace YOUR_PROJECT_REF with the real ref, or set "" to disable Supabase.
 SUPABASE_URL = "https://fbvplwsgwfndyzzripfq.supabase.co"
+SUPABASE_KEY = "sb_publishable_neFU2qDplfbc8fy2pcQQDQ_JbuT1U5n"
 
-# Secrets — set via CLI or dashboard:
+# Optional secrets:
 #   wrangler secret put ADMIN_KEY
-#   wrangler secret put SUPABASE_KEY     (service_role key)
-#   wrangler secret put TG_TOKEN         (optional)
-#   wrangler secret put TG_CHAT          (optional)
+#   wrangler secret put TG_TOKEN
+#   wrangler secret put TG_CHAT
