@@ -1,6 +1,7 @@
 worker/
 server/
 supabase/
+node_modules/
 .github/
 .git/
 .gitignore
@@ -8,6 +9,8 @@ supabase/
 .assetsignore
 LICENSE
 README.md
+*.md
 package.json
 package-lock.json
 wrangler.toml
+.env
