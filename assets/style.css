@@ -25,10 +25,10 @@ body {
   padding: 20px 44px 26px;
 }
 
-.brand { padding: 14px 0 6px; }
+.brand { padding: 14px 0 0; }
 .logo { display: block; }
 
-.card { margin: auto 0; }
+.card { margin: 30px 0 0; }
 
 h1 {
   font-size: 24px;
@@ -102,6 +102,12 @@ input[type="password"]:focus {
 }
 
 .btn-primary:hover { background: #005da6; border-color: #005da6; }
+
+.btn-primary[disabled] {
+  background: #8fbde0;
+  border-color: #8fbde0;
+  cursor: default;
+}
 
 .btn-outline {
   display: inline-flex;
@@ -194,4 +200,5 @@ a.btn-outline {
 @media (max-width: 860px) {
   .hero { display: none; }
   .pane { flex: 1 1 auto; padding: 16px 20px 24px; }
+  .card { margin: 24px 0 0; }
 }
