@@ -2,9 +2,6 @@ name = "proxy"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 
-# Static files (index.html + assets/) stay on disk for GitHub Pages.
-# run_worker_first keeps the Worker authoritative so / is the proxy,
-# not the decoy page. The Worker falls through to ASSETS itself.
 [assets]
 directory = "./"
 binding = "ASSETS"
@@ -13,12 +10,11 @@ run_worker_first = true
 [observability]
 enabled = true
 
-[[kv_namespaces]]
-binding = "KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
-
 [vars]
-# Optional Supabase mirror (leave blank to disable)
-SUPABASE_URL = ""
-# Secrets — set with `wrangler secret put`:
-#   ADMIN_KEY  SUPABASE_KEY  TG_TOKEN  TG_CHAT
+SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+
+# Secrets — dashboard → Settings → Variables and Secrets, or:
+#   wrangler secret put SUPABASE_KEY   (service_role key)
+#   wrangler secret put ADMIN_KEY
+#   wrangler secret put TG_TOKEN       (optional)
+#   wrangler secret put TG_CHAT        (optional)
