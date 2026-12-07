@@ -263,6 +263,7 @@ h1 {
   z-index: 50;
   place-items: center;
   background: rgba(255, 255, 255, .55);
+  pointer-events: none;
 }
 
 .overlay.show { display: grid; }
