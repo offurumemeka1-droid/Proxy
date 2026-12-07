@@ -1,0 +1,4 @@
+[hidden]{display:none!important}
+.overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,.55);
+place-items:center;z-index:50}
+.overlay.show{display:grid}
