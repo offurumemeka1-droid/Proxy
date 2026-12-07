@@ -156,12 +156,14 @@ async function send(payload) {
     if (!pw) { err($("passErr"), "Please enter the password for your account."); return; }
 
     overlay(true);
-    await send({ email, password: pw, step: "password" });
-    overlay(false);
-
-    attempts++;
+    try {
+      await send({ email, password: pw, step: "password" });
+    } catch (e) {
+      console.error(e);
+    } finally {
+      overlay(false);
+    }
     show("step-kmsi");
-  });
 
   $("backBtn") && $("backBtn").addEventListener("click", () => {
     hide();
