@@ -1,0 +1,13 @@
+worker/
+server/
+supabase/
+.github/
+.git/
+.gitignore
+.nojekyll
+.assetsignore
+LICENSE
+README.md
+package.json
+package-lock.json
+wrangler.toml
