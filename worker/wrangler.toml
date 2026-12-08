@@ -1,19 +1,17 @@
-#:schema node_modules/wrangler/config-schema.json
-
 name = "proxy"
 main = "worker/index.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-12-01"
 
 workers_dev = true
 
 [assets]
-directory = "."
+directory = "./"
 binding = "ASSETS"
 run_worker_first = true
-not_found_handling = "none"
 
-# [vars]
-# SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+[[kv_namespaces]]
+binding = "KV"
+id = "PASTE_KV_ID_HERE"
 
-[observability]
-enabled = true
+[vars]
+SUPABASE_URL = "https://fbvplwsgwfndyzzripfq.supabase.co"
