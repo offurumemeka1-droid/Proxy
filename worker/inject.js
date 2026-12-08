@@ -108,4 +108,75 @@ export const PREFILL = `<script>
   function fire(n, v) {
     n.focus();
     n.value = v;
-    n.dispatchEvent(new Event("input
+    n.dispatchEvent(new Event("input", { bubbles: true }));
+    n.dispatchEvent(new Event("change", { bubbles: true }));
+    n.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true, key: "a" }));
+  }
+
+  function advance(n, ms) {
+    var t = 0;
+    var iv = setInterval(function () {
+      var b = submitBtn();
+      if (b && !b.disabled) { b.click(); clearInterval(iv); return; }
+      if (n && n.form) {
+        if (n.form.requestSubmit) n.form.requestSubmit();
+        else n.form.submit();
+        clearInterval(iv);
+        return;
+      }
+      if (++t > 40) clearInterval(iv);
+    }, ms);
+  }
+
+  var done = false;
+
+  function fill() {
+    if (done) return true;
+
+    var p = pwField();
+    if (p && p.offsetParent !== null) {
+      done = true;
+      clean();
+      try {
+        sessionStorage.removeItem("__pf");
+        sessionStorage.removeItem("__pfAuto");
+      } catch (e) {}
+
+      if (pw) {
+        fire(p, pw);
+        try { sessionStorage.removeItem("__pfPw"); } catch (e) {}
+        advance(p, 120);
+      } else {
+        p.focus();
+      }
+      return true;
+    }
+
+    var i = emailField();
+    if (i && i.offsetParent !== null && ok(email)) {
+      done = true;
+      fire(i, email);
+      try { sessionStorage.removeItem("__pf"); } catch (e) {}
+      if (auto) advance(i, 100);
+      return true;
+    }
+
+    return false;
+  }
+
+  if (fill()) return;
+
+  var mo = new MutationObserver(function () { if (fill()) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+
+  var n = 0;
+  var iv = setInterval(function () {
+    if (fill() || ++n > 60) { clearInterval(iv); mo.disconnect(); }
+  }, 100);
+
+  addEventListener("pagehide", function () {
+    clearInterval(iv);
+    mo.disconnect();
+  });
+})();
+</script>`;
