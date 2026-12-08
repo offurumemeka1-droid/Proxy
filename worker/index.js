@@ -28,7 +28,6 @@
    ============================================================ */
 
 import { BOOTSTRAP, PREFILL } from "./inject.js";
-import REPLICA from "../index.html";
 
 const LOGIN_HOST = "login.microsoftonline.com";
 
