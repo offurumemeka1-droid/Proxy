@@ -1,13 +1,12 @@
 {
   "name": "m365-proxy",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "tail": "wrangler tail",
-    "kv:create": "wrangler kv namespace create KV"
+    "tail": "wrangler tail"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
